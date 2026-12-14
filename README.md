@@ -56,20 +56,14 @@ npm install
 
 ### 2. 環境変数を作成
 
-`.env.local.example` をコピーして `.env.local` を作成します。
-
-```bash
-cp .env.local.example .env.local
-```
-
-`.env.local` にSupabaseの値を設定します。
+プロジェクトの直下に `.env.local` を作成し、Supabaseの値を設定します。値はSupabase Dashboardの Project Settings > API で確認できます。
 
 ```env
 NEXT_PUBLIC_SUPABASE_URL=SupabaseプロジェクトURL
 NEXT_PUBLIC_SUPABASE_ANON_KEY=Supabase anonキー
 ```
 
-`.env.local` はGitHubに上げないでください。
+`.env.local` はGitHubに上げないでください(`.gitignore` で除外済みです)。
 
 ### 3. Supabaseを準備
 
@@ -134,7 +128,7 @@ Supabaseの `schema.sql` や `seed.sql` を変更した場合は、Supabase SQL 
 
 ## デプロイ
 
-VercelでGitHubリポジトリを連携し、Environment Variablesに `.env.local` と同じ値を設定します。
+VercelでGitHubリポジトリを連携し、Environment Variablesに `.env.local` と同じ2つの値を設定します。
 
 GitHubに反映すると、Vercelが自動で再デプロイします。
 
@@ -162,8 +156,8 @@ tyugaku-benkyo/
 │   │   └── (main)/
 │   ├── components/
 │   ├── lib/supabase/
+│   ├── types/
 │   └── proxy.ts
-├── .env.local.example
 └── README.md
 ```
 
